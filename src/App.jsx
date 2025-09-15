@@ -1,30 +1,40 @@
-import React, { useState } from "react";
-import Modal from "./components/Modal";
+import React from "react";
+import Tooltip from "./components/Tooltip";
 
 export default function App() {
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
-    <div className="flex items-center justify-center h-screen bg-gray-100">
-      <button
-        onClick={() => setIsOpen(true)}
-        className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-      >
-        Open Modal
-      </button>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-8">
+      <div className="space-y-6 text-center">
+        <div>
+          <Tooltip content="I'm a tooltip on top" placement="top">
+            <button className="px-4 py-2 bg-blue-600 text-white rounded-md">
+              Hover me (top)
+            </button>
+          </Tooltip>
+        </div>
 
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <h2 className="text-xl font-bold mb-4">Animated Modal</h2>
-        <p className="text-gray-600 mb-4">
-          This modal now supports smooth fade-in and fade-out transitions.
-        </p>
-        <button
-          onClick={() => setIsOpen(false)}
-          className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
-        >
-          Close
-        </button>
-      </Modal>
+        <div className="flex gap-6 items-center justify-center">
+          <Tooltip content="Tooltip on left" placement="left">
+            <span className="px-3 py-2 bg-white border rounded shadow-sm">
+              Hover left
+            </span>
+          </Tooltip>
+
+          <Tooltip content="Tooltip on right" placement="right">
+            <span className="px-3 py-2 bg-white border rounded shadow-sm">
+              Hover right
+            </span>
+          </Tooltip>
+        </div>
+
+        <div>
+          <Tooltip content="I'm at the bottom" placement="bottom">
+            <span className="text-blue-600 underline cursor-help">
+              Hover me (bottom)
+            </span>
+          </Tooltip>
+        </div>
+      </div>
     </div>
   );
 }
