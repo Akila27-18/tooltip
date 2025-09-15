@@ -1,17 +1,23 @@
 import React from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import withAuthProtection from "./hocs/withAuthProtection";
+import UserList from "./pages/UserList";
+import withDataFetching from "./hocs/withDataFetching";
 
-const ProtectedDashboard = withAuthProtection(Dashboard);
+// Example fetch function
+const fetchUsers = async () => {
+  const res = await fetch("https://jsonplaceholder.typicode.com/users");
+  if (!res.ok) throw new Error("Failed to fetch users");
+  return res.json();
+};
+
+// Wrap UserList with data fetching HOC
+const UserListWithData = withDataFetching(UserList, fetchUsers);
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/dashboard" element={<ProtectedDashboard />} />
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
-    </Routes>
+    <div className="flex items-center justify-center min-h-screen bg-gray-50">
+      <div className="w-full max-w-lg">
+        <UserListWithData />
+      </div>
+    </div>
   );
 }
